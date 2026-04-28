@@ -1,0 +1,53 @@
+﻿<Window x:Class="pr16_v1_Taztdinova.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pr16_v1_Taztdinova"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="1200" Width="1200">
+    <Grid>
+        <StackPanel>
+
+            <Label Content="Студенты" Background="Coral" FontSize="20" HorizontalAlignment="Center"/>
+
+            <Label Content="Фамилия:" Margin="0,10,0,0"/>
+            <TextBox x:Name="txtLastName"/>
+
+            <Label Content="Группа:" Margin="0,10,0,0"/>
+            <ComboBox x:Name="cmbGroup">
+                <ComboBoxItem>ПР-21</ComboBoxItem>
+                <ComboBoxItem>ПР-22</ComboBoxItem>
+                <ComboBoxItem>ПР-23</ComboBoxItem>
+            </ComboBox>
+
+            <Button x:Name="btnAdd" Content="Добавить" Click="add_Click" Background="Blue" Foreground="White" Margin="0,5,0,0"/>
+
+            <Label Content="Фильтр:" Margin="0,10,0,0"/>
+            <ComboBox x:Name="cmbFilter" SelectionChanged="cmbFilter_SelectionChanged">
+                <ComboBoxItem>Все</ComboBoxItem>
+                <ComboBoxItem>ПР-21</ComboBoxItem>
+                <ComboBoxItem>ПР-22</ComboBoxItem>
+                <ComboBoxItem>ПР-23</ComboBoxItem>
+            </ComboBox>
+
+            <Label Content="Сортировка:" Margin="0,10,0,0"/>
+            <ComboBox x:Name="cmbSort" SelectionChanged="cmbSort_SelectionChanged">
+                <ComboBoxItem>Без</ComboBoxItem>
+                <ComboBoxItem>По фамилии</ComboBoxItem>
+            </ComboBox>
+
+            <DataGrid x:Name="dgStudents" Height="150" Margin="0,10,0,0" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="*"/>
+                    <DataGridTextColumn Header="Группа" Binding="{Binding Group}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Button x:Name="btnDelete" Content="Удалить" Click="delete_Click" Background="Red" Foreground="White" Margin="0,10,0,0"/>
+
+            <TextBlock x:Name="txtStatus" Text="Готово" Margin="0,5,0,0"/>
+
+        </StackPanel>
+    </Grid>
+</Window>
